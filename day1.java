@@ -2,12 +2,12 @@ import java.io.*;
 import java.util.*;
 
 
-public class day1 {
+public class Day1 {
     private HashMap<Integer, Integer> containers = new HashMap<>();
     
 
     public static void main(String[] args) {
-        var day1 = new day1();
+        var day1 = new Day1();
         day1.input();
         day1.identifyToys();
     }
