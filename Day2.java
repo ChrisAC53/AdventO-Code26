@@ -22,22 +22,43 @@ public class Day2 {
      * Then calculates distance the robot travel by doing some interesting math shennanigans
      */
     private void process(){
-        int distance = 0;
+        int distance1 = 0;
+        var waypoints = new ArrayList<Integer>();
         try(var in = new BufferedReader(new FileReader("data/inputday2.txt"))){
             int currChar;
             int prevPosition = 6; //default to 6 because robot starts at waypoint r
             int newPosition;
             while((currChar = in.read()) != -1){
                 newPosition = WAYPOINTS.get((char) currChar);
-                distance += moveBot(prevPosition, newPosition);
+                distance1 += moveBot(prevPosition, newPosition);
                 prevPosition = newPosition;
+                waypoints.add(newPosition);
             }
         } catch (IOException e){
             System.out.println("File reading died");
             System.exit(1);
         }
 
-        System.out.println("Robot moved " + distance + " plural form of primary elven metric of distance");
+        //Part 1
+        System.out.println("Part 1: No scrambling");
+        System.out.println("Robot moved " + distance1 + " plural form of primary elven metric of distance");
+
+        //Part 2
+        waypoints.sort(Comparator.reverseOrder());
+        if(waypoints.size() < 1){
+            System.out.println("Robot never moves?");
+            System.exit(0);
+        }
+
+        int prev = waypoints.get(0);
+        int distance2 = prev;
+        for (int i = 1; i < waypoints.size(); i++) {
+            int newPosition = waypoints.get(i);
+            distance2 += moveBot(prev, newPosition);
+            prev = newPosition;
+        }
+        System.out.println("Part 2: Rearranging Waypoints");
+        System.out.println("Robot moved " + distance2 + " plural form of primary elven metric of distance");
     }
 
     /**
